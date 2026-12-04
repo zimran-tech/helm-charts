@@ -1,0 +1,28 @@
+name: Security
+
+# Security checks shared by all repositories through zimran-tech/zimran-actions,
+# so the hardened checks are kept in one place:
+# - secret-scan: Gitleaks on the new commits, fails when it finds a secret;
+# - dependency-scan: OSV-Scanner on the lockfiles, report only for now. It
+#   sends package names and versions, not code, to api.osv.dev;
+# - sbom: CycloneDX SBOM of the source tree, on pushes to develop only.
+# Rules (.gitleaks.toml, .gitleaksignore, osv-scanner.toml) are read from the
+# default branch, never from the pull request, so a PR cannot weaken its own
+# checks.
+# Pinned to the commit of the security-v1 tag: changes in zimran-actions reach
+# this repository only when this pin is moved.
+on:
+  # Any base branch: the rules come from the default branch anyway.
+  pull_request:
+  push:
+    branches: [develop]
+
+# The called workflow reads the code; with fewer permissions it does not start.
+permissions:
+  contents: read
+
+jobs:
+  # Keep this job id: it is the first half of the check names, e.g.
+  # "security / secret-scan", the check that branch rules require.
+  security:
+    uses: zimran-tech/zimran-actions/.github/workflows/security.yml@c90fc72186a8de9dc5a357f9af1a1a981b9a8f0e  # security-v1
