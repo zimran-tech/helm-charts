@@ -25,4 +25,4 @@ jobs:
   # Keep this job id: it is the first half of the check names, e.g.
   # "security / secret-scan", the check that branch rules require.
   security:
-    uses: zimran-tech/zimran-actions/.github/workflows/security.yml@c90fc72186a8de9dc5a357f9af1a1a981b9a8f0e  # security-v1
+    uses: zimran-tech/zimran-actions/.github/workflows/security.yml@21dbcb0b45034366988f938f3fa99de80aeb4f37  # security-v1
