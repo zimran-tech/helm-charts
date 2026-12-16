@@ -1,0 +1,43 @@
+{{- range $app := .Values.apps }}
+{{- if and $app.networkPolicy $app.networkPolicy.enabled }}
+{{- $np := $app.networkPolicy }}
+{{- range $i, $rule := $np.ingress }}
+{{- if not $rule.ports }}
+{{- fail (printf "apps[%s].networkPolicy.ingress[%d] has no ports, which would allow every port" $app.name $i) }}
+{{- end }}
+{{- end }}
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ $.Release.Name }}-{{ $app.name }}-netpol
+  namespace: {{ $.Release.Namespace }}
+  labels:
+    app: {{ $.Release.Name }}-{{ $app.name }}
+    env: {{ $.Values.environment }}
+spec:
+  podSelector:
+    matchLabels:
+      app: {{ $.Release.Name }}-{{ $app.name }}
+      env: {{ $.Values.environment }}
+  policyTypes:
+    - Ingress
+    {{- if hasKey $np "egress" }}
+    - Egress
+    {{- end }}
+  {{- with $np.ingress }}
+  ingress:
+    {{- toYaml . | nindent 4 }}
+  {{- else }}
+  ingress: []
+  {{- end }}
+  {{- if hasKey $np "egress" }}
+  {{- with $np.egress }}
+  egress:
+    {{- toYaml . | nindent 4 }}
+  {{- else }}
+  egress: []
+  {{- end }}
+  {{- end }}
+{{- end }}
+{{- end }}

@@ -148,6 +148,21 @@ apps:
     #    nodeSelector: {
     #      app_node_group: prosperi-staging
     #    }
+    # NetworkPolicy for this app's pods (optional, off by default).
+    # Once enabled, only the listed ingress is allowed; omitted ingress denies all.
+    # egress is restricted only when the key is set (egress: [] denies all).
+    # networkPolicy:
+    #   enabled: true
+    #   ingress:
+    #     - from:
+    #         - podSelector: { matchLabels: { app: other-release-app } }
+    #       ports:
+    #         - { protocol: TCP, port: 8000 }
+    #     - from:
+    #         - namespaceSelector: { matchLabels: { kubernetes.io/metadata.name: monitoring } }
+    #       ports:
+    #         - { protocol: TCP, port: 8000 }
+    #   egress: []
 #  - name: consumer
 #    resources:
 #      requests:
