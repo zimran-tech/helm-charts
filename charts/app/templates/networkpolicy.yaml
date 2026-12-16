@@ -1,6 +1,11 @@
 {{- range $app := .Values.apps }}
 {{- if and $app.networkPolicy $app.networkPolicy.enabled }}
 {{- $np := $app.networkPolicy }}
+{{- range $i, $rule := $np.ingress }}
+{{- if not $rule.ports }}
+{{- fail (printf "apps[%s].networkPolicy.ingress[%d] has no ports, which would allow every port" $app.name $i) }}
+{{- end }}
+{{- end }}
 ---
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
