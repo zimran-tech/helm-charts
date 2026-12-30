@@ -14,6 +14,16 @@ entries:
   app:
   - apiVersion: v2
     appVersion: 1.0.0
+    created: "2026-12-30T13:28:17.116234483Z"
+    description: A Helm chart for Prosperi Applications
+    digest: d664f54e779a54544a7dc5ba5d3721866a17808df13180e41668a3df73603c45
+    name: app
+    type: application
+    urls:
+    - https://github.com/zimran-tech/helm-charts/releases/download/app-2.16.0/app-2.16.0.tgz
+    version: 2.16.0
+  - apiVersion: v2
+    appVersion: 1.0.0
     created: "2026-12-16T09:14:30.727250456Z"
     description: A Helm chart for Prosperi Applications
     digest: cc61eb67a328fac75be4ff92904fa9e30dc8045aa8d3d4d3c50f248409a61178
@@ -442,4 +452,4 @@ entries:
     urls:
     - https://github.com/zimran-tech/helm-charts/releases/download/app-0.1.0/app-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-16T09:14:30.727494574Z"
+generated: "2026-12-30T13:28:17.116680121Z"
