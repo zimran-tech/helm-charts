@@ -1,4 +1,17 @@
 {{- range $app := .Values.apps }}
+{{- $account := $.Values.serviceAccount.name }}
+{{- if hasKey $app "serviceAccountName" }}
+{{- $name := $app.serviceAccountName }}
+{{- if not (typeIs "string" $name) }}
+{{- fail (printf "apps[%s].serviceAccountName must be a string" $app.name) }}
+{{- end }}
+{{- $label := "[a-z0-9]([-a-z0-9]*[a-z0-9])?" }}
+{{- $subdomain := printf "^%s([.]%s)*$" $label $label }}
+{{- if or (gt (len $name) 253) (not (regexMatch $subdomain $name)) }}
+{{- fail (printf "apps[%s].serviceAccountName must be a valid DNS subdomain of at most 253 characters" $app.name) }}
+{{- end }}
+{{- $account = $name | quote }}
+{{- end }}
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -66,7 +79,7 @@ spec:
       {{- if $app.terminationGracePeriodSeconds }}
       terminationGracePeriodSeconds: {{ $app.terminationGracePeriodSeconds }}
       {{- end }}
-      serviceAccountName: {{ $.Values.serviceAccount.name }} # should be in the same namespace as the deployment
+      serviceAccountName: {{ $account }} # should be in the same namespace as the deployment
       volumes:
         - name: spc-volume
           csi:
