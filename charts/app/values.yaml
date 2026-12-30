@@ -71,6 +71,9 @@ env: []
 
 apps:
   - name: app
+    # Select an existing ServiceAccount in this namespace for this Deployment only.
+    # Omit to inherit serviceAccount.name. This setting grants no permissions.
+    # serviceAccountName: worker-sa
     resources:
       requests:
         memory: 96M
